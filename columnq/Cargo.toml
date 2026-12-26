@@ -28,7 +28,7 @@ datafusion = { version = "52", features = ["serde"] }
 arrow = { version = "57", features = ["prettyprint", "ffi"] }
 
 # spreadsheets reader
-calamine = { version = "0.34", features = ["chrono"] }
+calamine = { version = "0.39", features = ["chrono"] }
 
 # graphql
 graphql-parser = "0.4"
