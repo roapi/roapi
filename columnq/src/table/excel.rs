@@ -445,7 +445,8 @@ mod tests {
             Cell::new((3, 0), ExcelData::Int(3)),
             Cell::new((3, 1), ExcelData::Bool(true)),
             Cell::new((3, 2), ExcelData::Float(3.333)),
-        ]);
+        ])
+        .unwrap();
         let mut subrange = ExcelSubrange::new(&range, None, None, None, None);
         assert_eq!(subrange.size(), 4);
         assert_eq!(
@@ -532,7 +533,8 @@ mod tests {
             Cell::new((2, 5), ExcelData::Empty),
             Cell::new((2, 6), ExcelData::Empty),
             Cell::new((2, 7), ExcelData::Empty),
-        ]);
+        ])
+        .unwrap();
 
         let schema = infer_schema(&range, &TableOptionExcel::default(), &None).unwrap();
 
@@ -563,7 +565,8 @@ mod tests {
             Cell::new((1, 0), ExcelData::Int(0)),
             Cell::new((2, 0), ExcelData::Empty),
             Cell::new((2, 0), ExcelData::Float(0.5)),
-        ]);
+        ])
+        .unwrap();
 
         let schema = infer_schema(&range, &TableOptionExcel::default(), &None).unwrap();
 
@@ -576,7 +579,8 @@ mod tests {
             Cell::new((0, 0), ExcelData::String(String::from("int_column"))),
             Cell::new((0, 1), ExcelData::Empty),
             Cell::new((0, 2), ExcelData::String(String::from("float column"))),
-        ]);
+        ])
+        .unwrap();
 
         assert!(infer_schema(&range, &TableOptionExcel::default(), &None).is_err());
 
@@ -586,13 +590,14 @@ mod tests {
             Cell::new((1, 0), ExcelData::Int(1)),
             Cell::new((1, 1), ExcelData::Int(1)),
             Cell::new((1, 3), ExcelData::Int(1)),
-        ]);
+        ])
+        .unwrap();
         assert!(infer_schema(&range, &TableOptionExcel::default(), &None).is_err());
     }
 
     #[test]
     fn inferes_schema_from_config() {
-        let range = calamine::Range::<ExcelData>::from_sparse(vec![]);
+        let range = calamine::Range::<ExcelData>::from_sparse(vec![]).unwrap();
         let table_schema = TableSchema {
             columns: vec![
                 TableColumn {
@@ -759,7 +764,8 @@ option:
                     false,
                 )),
             ), // 2022-12-05T02:52:48
-        ]);
+        ])
+        .unwrap();
 
         let shema = infer_schema(&range, &TableOptionExcel::default(), &None).unwrap();
         let rb = excel_range_to_record_batch(range, &TableOptionExcel::default(), shema).unwrap();
